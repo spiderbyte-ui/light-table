@@ -1,0 +1,31 @@
+# Two free pivots • full-size hand test
+
+Check the motion and the space under a 40-inch table before committing to the drive. Make one base, **two copies of the same link** and one spacer. The four plastic parts are a separate bench model. Their bolt holes do not accept the powered robot’s journals.
+
+| Print file | Copies | As placed, mm |
+| --- | --- | --- |
+| [Pivot base](print/A_PivotBase.stl) | 1 | 76 × 56 × 6 |
+| [Link](print/B_Link_print_two.stl) | 2 | 175.6 × 175.6 × 6 per print |
+| [Elbow spacer](print/C_ElbowSpacer.stl) | 1 | 13 × 13 × 10 |
+
+Use millimeters and 100% scale. PLA, 0.20 mm layers, four walls and 30% infill are a starting point. The links lie diagonally. Inspect the small overhang at the base countersink. If the bed is short, make two flat 240 × 20 × 6 mm strips from scrap instead. Place a 4.5 mm hole on the centerline 10 mm from each end (220 mm between holes). The plate and spacer still fit.
+
+## Bench hardware
+
+- One M4 × 20 mm flat-head machine screw, 90° countersink. Check for a flush head on the bottom of the plate.
+- One M4 × 35 mm button-head screw for the elbow.
+- Two M4 nylon-insert locknuts and six flat M4 washers, about 0.8 mm thick. Thin plastic washers help the joints turn.
+- Removable mounting tape or flush fasteners for a flat scrap sheet or cardboard test surface. Allow at least 1 m of open space. No magnets or motors.
+
+## Assembly
+
+![Exploded views of the shoulder and elbow. The center has two washers and the elbow has four, with a spacer between the links.](pivot-stack.svg)
+
+1. Mark the center and draw three circles of radius 440, 452 and 460 mm. They represent maximum tip travel, the inner edge of the deck ledge and the light wall. Add the 508 mm furniture radius if space permits.
+2. Insert the short screw into the base from the countersunk side. Set the base on the mark with the threaded end up. Fix it flat using tape underneath. Keep attachment hardware clear of the bottom link.
+3. At the center, stack a washer, the first link, a washer and a locknut. Hold the screw head while you set the nut. Keep the joint free to rotate without noticeable sideways play. Attach the base to the board after adjusting the nut if you need access underneath.
+4. At the elbow, run the longer bolt up from below. Stack one washer, the first link’s free end, a washer, the 10 mm spacer, a washer, the second link, a washer and a locknut. Verify the nylon inserts engage. Lift the base on a flat pad if the elbow screw head drags.
+5. Keep the second link’s tip hole empty. Use it as a sight. Hold the elbow and drag the free end over the drawing. Fold it back above the center, then unfold and sweep the 440 mm circle. If it sticks, check bolt length, spacer height and nut tension before sanding anything.
+6. Record the reach and folded offset in [bench notes](../bench-notes.md). This test checks reach and folding only. The powered model still needs independent clearance, torque, belt and magnetic tests.
+
+To edit the geometry, open the [STEP solids](cad/) or run `python build.py` with CadQuery 2.7.0 in a copy of this folder. The script regenerates all three files in both formats.

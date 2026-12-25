@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="830" viewBox="0 0 1200 830" role="img" aria-labelledby="title desc">
+<title id="title">Hand-operated prototype — two pivot assemblies</title>
+<desc id="desc">An exploded side view of the two M4 pivots. A 20 mm flat head enters from underneath the base. A 35 mm button head enters from underneath the elbow. The two arms sit at different heights, with a spacer at the elbow.</desc>
+<rect width="1200" height="830" fill="#f8f7f1"/>
+<style>text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#173932} .id{font-size:16px;font-weight:bold;letter-spacing:2px;fill:#216a60}.h{font-weight:bold;font-size:29px}.label{font-size:20px}.muted{fill:#506763;font-size:17px}.foot{font-size:18px;fill:#f9f6ec}</style>
+<text class="id" x="44" y="45">LIGHT TABLE   /   40 IN   •   MANUAL PROTOTYPE</text>
+<text x="42" y="104" font-size="44" font-weight="bold">Build both pivots from the bottom up</text>
+<path d="M44 135H1156M593 166V713" stroke="#bacbc4" stroke-width="2"/>
+<text x="45" y="195" class="h">01   Center pivot</text>
+<text x="630" y="195" class="h">02   Elbow pivot</text>
+<text x="45" y="227" class="muted">Seat the flat head flush in the base.</text>
+<text x="630" y="227" class="muted">The spacer lifts the upper link over the center nut.</text>
+<path d="M167 330V592" stroke="#71938a" stroke-dasharray="5 5" stroke-width="2"/>
+<path d="M748 260V552" stroke="#71938a" stroke-dasharray="5 5" stroke-width="2"/>
+<rect x="136" y="335" width="62" height="29" rx="5" fill="#aabbb8" stroke="#1f403b" stroke-width="2"/>
+<rect x="153" y="335" width="28" height="29" rx="1" fill="#dbe1df" stroke="#1f403b" stroke-width="2"/>
+<path d="M145 335h44" stroke="#3269a8" stroke-width="5"/>
+<path d="M288 349h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="331" y="356">M4 locknut</text>
+<rect x="135" y="390" width="64" height="10" rx="3" fill="#d9e1e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M156 390v10 M178 390v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M288 395h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="331" y="402">Washer</text>
+<rect x="127" y="425" width="149" height="32" rx="6" fill="#28867c" stroke="#1f403b" stroke-width="2"/>
+<path d="M156 436v10 M178 436v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M288 441h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="331" y="448">Lower link</text>
+<rect x="135" y="482" width="64" height="10" rx="3" fill="#d9e1e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M156 482v10 M178 482v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M288 487h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="331" y="494">Washer</text>
+<rect x="63" y="519" width="208" height="30" rx="4" fill="#b9d8cd" stroke="#1f403b" stroke-width="2"/>
+<path d="M143 550 l14 -15 h20 l14 15" stroke="#1f403b" stroke-width="2" fill="#f8f7f1"/>
+<path d="M156 529v10 M178 529v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M288 534h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="331" y="541">Pivot base</text>
+<rect x="157" y="582" width="20" height="94" rx="2" fill="#dee6e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M157 666 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 659 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 652 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 645 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 638 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 631 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 624 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 617 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 610 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 603 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M157 596 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path transform="translate(167 678)" fill="#aabbb8" stroke="#1f403b" stroke-width="2" d="M-10 -5 L-24 10 H24 L10 -5 Z"/>
+<path d="M288 678h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="331" y="685">M4 × 20 mm flat head</text>
+<rect x="717" y="264" width="62" height="29" rx="5" fill="#aabbb8" stroke="#1f403b" stroke-width="2"/>
+<rect x="734" y="264" width="28" height="29" rx="1" fill="#dbe1df" stroke="#1f403b" stroke-width="2"/>
+<path d="M726 264h44" stroke="#3269a8" stroke-width="5"/>
+<path d="M869 278h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="285">M4 locknut</text>
+<rect x="716" y="310" width="64" height="10" rx="3" fill="#d9e1e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 310v10 M759 310v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 315h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="322">Washer</text>
+<rect x="708" y="334" width="149" height="32" rx="6" fill="#e6a046" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 345v10 M759 345v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 350h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="357">Upper link</text>
+<rect x="716" y="380" width="64" height="10" rx="3" fill="#d9e1e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 380v10 M759 380v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 385h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="392">Washer</text>
+<rect x="717" y="401" width="62" height="52" rx="4" fill="#f7d78e" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 422v10 M759 422v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 427h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="434">10 mm spacer</text>
+<rect x="716" y="464" width="64" height="10" rx="3" fill="#d9e1e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 464v10 M759 464v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 469h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="476">Washer</text>
+<rect x="639" y="488" width="149" height="32" rx="6" fill="#28867c" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 499v10 M759 499v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 504h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="511">Lower link</text>
+<rect x="716" y="534" width="64" height="10" rx="3" fill="#d9e1e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M737 534v10 M759 534v10" stroke="#183e36" stroke-width="1.5" opacity=".45"/>
+<path d="M869 539h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="546">Washer</text>
+<rect x="738" y="566" width="20" height="124" rx="2" fill="#dee6e3" stroke="#1f403b" stroke-width="2"/>
+<path d="M738 684 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 677 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 670 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 663 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 656 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 649 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 642 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 635 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 628 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 621 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 614 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 607 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 600 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 593 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 586 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path d="M738 579 l20 -5" stroke="#54706a" stroke-width="1.5"/>
+<path transform="translate(748 696)" fill="#aabbb8" stroke="#1f403b" stroke-width="2" d="M-24 -6 Q-23 12 0 12 Q23 12 24 -6 Z"/>
+<path d="M869 696h32" stroke="#9cb3ab" stroke-width="2"/><text class="label" x="912" y="703">M4 × 35 mm button head</text>
+<rect x="0" y="747" width="1200" height="83" fill="#19443e"/>
+<text x="42" y="780" class="foot">Print the same link twice. Turn the nuts until both joints move freely with minimal wobble.</text>
+<text x="42" y="807" class="foot">Check that both screws engage the nylon inserts. The exploded views show assembly order only.</text>
+</svg>
