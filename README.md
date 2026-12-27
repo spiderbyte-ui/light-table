@@ -1,49 +1,53 @@
-# Light Table • 40 inches
+# Light Table
 
-A two-link kinetic sand table based on [Matt G’s build](https://alwaystinkering.com/2020/01/14/diy-kinetic-sand-art-table/) and [Rob Dobson’s SCARA mechanism](https://robdobson.com/2018/08/a-new-sandbot/). The **40 inches** measure the finished outside diameter. For this version, start in **[manual](manual/)** or **[table40](table40/)**. The loose STL and Fusion files in the root belong to the smaller original mechanism.
+A steel ball rolls through a thin layer of sand, following a magnet hidden under the floor. Two arms move the magnet like a shoulder and elbow. The finished table will be **40 inches across the outside**. The two 220 mm arms give a theoretical drawing diameter of 880 mm (34.6 inches). We still need to measure the usable area.
 
-![A full-scale two-link mockup with its base on the left, raised elbow in the middle and free tip on the right](manual/linkage.png)
+**Current build** · We printed the manual prototype. Our next test is to snap an empty holder onto its free end and fold the arm over the center. The powered version has only been checked in CAD.
 
-## Start here
+[**Print guide and plate map**](00-start-here/) · [**Why we simplified it**](#why-we-simplified-it) · [**Bench results**](bench-notes.md) · [**Help with the build**](CONTRIBUTING.md)
 
-1. Download [LightTable-Motion.html](https://github.com/spiderbyte-ui/light-table/raw/refs/heads/master/LightTable-Motion.html) and open it locally in a browser. Drag the ball, swing the elbow or switch between the original and longer arms. No network or installation is needed.
-2. Print the [hand-operated mockup](manual/README.md) to check reach and folding at full scale with two bolts. On a 220 × 220 mm bed, try the [single-plate STL](manual/LightTable-Manual-Plate.stl) once. For separate prints, make [one base](manual/print/A_PivotBase.stl), [two links](manual/print/B_Link_print_two.stl) and [one spacer](manual/print/C_ElbowSpacer.stl). See [how to stack the hardware](manual/pivot-stack.svg).
-3. Move on to the [powered design](table40/README.md) only after checking clearance. The [guide](table40/LightTable40-Guide.pdf) includes a full-size template for comparing the base holes and 220 mm link centers. [Materials](table40/Materials.csv) and [print list](table40/Print-list.csv) cover the powered design.
+<img src="retrofit/Retrofit.png" width="530" alt="The screwless holder fits the existing arm. The lower diagram shows each motor moving its own joint.">
 
-| Configuration | Link spacing | Nominal reach | Long belt |
-| --- | --- | --- | --- |
-| Original build | 184.5 mm × 2 | 369 mm radius | 488 mm as built |
-| Manual prototype | 220 mm × 2 | 440 mm radius | None |
-| 40-inch powered prototype | 220 mm × 2 | 440 mm radius | 560 mm trial loop |
+## What should I print?
 
-The theoretical maximum ball-center diameter is 880 mm (34.65 in). Start well inside this limit. The nominal 920 mm wall, 904 mm support opening and 950 mm acrylic floor leave little margin for deflection and eccentricity. Mock up the floor under load before buying the cover. Neither model is physically tested.
+| What you have | What to do |
+| --- | --- |
+| Just looking around | [Download the motion demo](https://github.com/spiderbyte-ui/light-table/raw/refs/heads/master/LightTable-Motion.html), open it locally and drag the tip. No printer or software setup needed. |
+| Away from your manual arms | [Test-tip.stl](00-start-here/Test-tip.stl) matches the last 60 mm of an arm so you can test the latch without a full reprint. |
+| Starting from scratch | Print the [four-piece manual plate](manual/LightTable-Manual-Plate.stl) once. [Assemble the base, two arms and spacer](manual/). |
+| The manual arms and a few hours | Print [the three-piece snap holder](retrofit/01_SnapHolder.stl). Check it empty by hand. |
+| The manual arms and one chance to print everything for the conversion | Print [the nine-piece add-on plate](00-start-here/Add-ons.stl) once. It includes the holder **and** the motor adapters. [See the layout and settings](00-start-here/). |
+| Already printed the holder | Print [just the six motor adapters](retrofit/02_MotorAdapters.stl). See the [hardware list and assembly order](retrofit/). |
+| Missing the two manual pivot screws | [Plastic hand pins and clips](retrofit/03_HandPins.stl) are optional for unloaded hand tests only. Keep any bolts you already installed. |
 
-<img src="checks/motion.png" alt="Shoulder and elbow over the sand bed at a partially extended pose" width="420">
+Open an STL and use **Download raw file**. Slice in millimeters at 100%. Pick one route so you don't print the same parts twice. For the whole project use **Code → Download ZIP** or run `git clone https://github.com/spiderbyte-ui/light-table.git`.
 
-## Repository map
+## Why we simplified it
 
-- [manual](manual/) contains the simplified linkage and a separate hardware list. Keep those parts out of the powered assembly.
-- [table40](table40/) contains the original revision of the 40-inch kit, including generator, STEP solids, STLs, DXFs, guide and material lists. Its original instructions about downloading source parts can be skipped. Every referenced builder file is already available locally.
-- The root and [Original Parts](Original%20Parts/) preserve all 22 builder STLs and 13 Fusion models. See [the original parts](Original%20Parts/) for the pulleys, belt separator and bracket. [Source-STLs.csv](table40/Source-STLs.csv) lists the parts to keep or replace.
-- [checks](checks/) contains basic validations for this revision.
+We wanted to find out whether two arms can fold through the center and pull a ball through sand **before** buying the rest of the table. We also had a set of printed parts and limited time with a printer. Reusing the arms lets us fix a small bracket or a latch without printing two long links again.
 
-## Collaborate on this build
+The original machine keeps both motors at the base and takes motion out to the elbow through belts and pulleys. That keeps the moving arm light, but requires shaft fits, pulley alignment and belt tension before we can test the elbow. Our first powered experiment puts one motor at each joint. A small metal hub grips each motor shaft and bolts to a bracket that grips the arm. The base motor swings both links. The elbow motor turns just the outer link.
 
-Open a pull request with **spiderbyte-ui/light-table** as the base repository. GitHub may initially select the original builder’s repository. Check the base before submitting. If you have write access here, work on a topic branch. Otherwise, use your own fork. The first useful measurements are the folded offset, fully extended radius and printed bore sizes.
+**What we give up** · The elbow now carries a motor. Its sliding foot can drag, its cable limits rotation, and direct drive gives us no gear reduction. The holder can snap on because it only has to stay in place. Motor brackets still use screws because they have to transmit torque every time the arms reverse.
 
-## History and changes
+**What would change our minds** · If the arms sag or the foot drags, check support height and stiffness. If the motors still miss steps at low speed after checking the hubs and friction, try reduction. If the cable or moving weight limits the patterns, revisit the belt design. [See the decisions and test sequence](00-start-here/decisions.md).
 
-Keep upstream files untouched. The builder’s last imported commit is [28aae51](https://github.com/grammesm/Sandbot-Models/commit/28aae51cde7fb91a8bf64a3abdef29501a9377a7). The original models remain at their original paths. Read the [builder’s original notes](ORIGINAL-README.md). The original snapshot has no separate license file. This fork preserves attribution and does not grant a new license for the original models.
+## Where things live
 
-For the next design iteration, create a branch such as `fit/elbow-v2`. Record printer, material, actual bore, pivot spacing and what rubbed in [bench notes](bench-notes.md). Regenerate the affected models there, review the diff and commit the CAD source with its exports. Keep physical measurements separate from CAD targets.
+| Folder | What belongs here |
+| --- | --- |
+| [00-start-here](00-start-here/) | Print plan, labeled plate, design decisions and the combined STL |
+| [manual](manual/) | Starting linkage, bolt order and editable arm geometry |
+| [retrofit](retrofit/) | Current build. Snap holder, hand pins, motor adapters, STEP models and individual replacement parts |
+| [direct-drive](direct-drive/) | Alternate powered build with dedicated arms. We share its [motor gauge](direct-drive/DD00_Fit.stl), [wiring notes](direct-drive/WIRING.md) and [ESP32 bench sketch](direct-drive/bench/bench.ino) |
+| [table40](table40/) | Earlier belt-driven 40-inch design, full table guide and belt-specific shopping list |
+| [Original Parts](Original%20Parts/) | Source models from the smaller Sandbot. The 184.5 mm arms and original gears are reference parts |
+| [checks](checks/) | Model and motion checks. See [how to run them](CONTRIBUTING.md#checks) |
 
-## Run checks
+## A useful first contribution
 
-Run from the project root with Python 3.10 or newer and Node 20 or newer.
+Try the empty holder on a printed arm. Do both catches engage? Does it clear the center screw when folded? Add measurements and the filament you used to [bench notes](bench-notes.md). Send a pull request to **spiderbyte-ui/light-table → master**. [Contributor guide](CONTRIBUTING.md)
 
-```sh
-python3 checks/verify.py
-node checks/motion.cjs
-```
+Keep small parts and magnets away from children. The snap cover is a prototype. A household table needs a secured enclosure. [Magnet safety](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Magnets)
 
-The checks verify the original STL file identities, the dimensions and directed edges of the new print meshes, and the endpoints and movement of both arm lengths. The Node test uses a mock drawing context unless the optional @napi-rs/canvas package is installed. Opening the HTML requires no packages.
+Based on [Matt G's build](https://alwaystinkering.com/2020/01/14/diy-kinetic-sand-art-table/), [Sandbot-Models](https://github.com/grammesm/Sandbot-Models/tree/28aae51cde7fb91a8bf64a3abdef29501a9377a7) and [Rob Dobson's SCARA](https://robdobson.com/2018/08/a-new-sandbot/). [Original notes](ORIGINAL-README.md) · [Source inventory](table40/Source-STLs.csv). The imported models have no separate license file. This fork grants no new license for them.
