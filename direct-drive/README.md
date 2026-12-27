@@ -1,4 +1,8 @@
-# Light Table • Direct drive 01
+# Alternative · Dedicated direct-drive arms
+
+[Home](../README.md) · [Current retrofit](../retrofit/) · [Print plan](../00-start-here/)
+
+**If you have manual arms, use the [retrofit](../retrofit/) instead of printing DD01–DD05.** The [gauge](DD00_Fit.stl), [bench sketch](bench/bench.ino) and [wiring guide](WIRING.md) are shared. The dimensions, screw lengths and arm parts below apply to the dedicated DD1 set.
 
 A belt-free bench prototype for a **40-inch outside diameter** table. Both motors point up. The fixed motor swings the teal link. The motor under its far end turns the orange link. The magnet travels beneath the sand floor. A sliding foot under the moving motor carries its weight on a smooth board. No belt, gearbox, slip ring or separate joint bearing is included in this trial.
 
