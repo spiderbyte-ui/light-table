@@ -1,6 +1,10 @@
-# Two free pivots • full-size hand test
+# Manual build · Start with the two arms
 
-Check the motion and the space under a 40-inch table before committing to the drive. Make one base, **two copies of the same link** and one spacer. The four plastic parts are a separate bench model. Their bolt holes do not accept the powered robot’s journals.
+[Home](../README.md) · [Print plan](../00-start-here/) · [Next step, add the holder](../retrofit/)
+
+**Already printed this?** Reuse the base and both links. The [snap holder](../retrofit/01_SnapHolder.stl) fits the tip. If you do not have the bolts below, try [removable printed pins](../retrofit/03_HandPins.stl) for unloaded hand motion. [Pin assembly order](../retrofit/README.md).
+
+Check the motion and the space under a 40-inch table before committing to the drive. Make one base, **two copies of the same link** and one spacer. For the motor conversion, keep these links and use the retrofit brackets. The earlier belt mechanism uses different joints.
 
 ![A full-size manual test arm. The teal link pivots on the base. The orange link rides on the spacer above the elbow.](linkage.png)
 
@@ -32,6 +36,6 @@ Use millimeters and 100% scale. PLA, 0.20 mm layers, four walls and 30% infill a
 3. At the center, stack a washer, the first link, a washer and a locknut. Hold the screw head while you set the nut. Keep the joint free to rotate without noticeable sideways play. Attach the base to the board after adjusting the nut if you need access underneath.
 4. At the elbow, run the longer bolt up from below. Stack one washer, the first link’s free end, a washer, the 10 mm spacer, a washer, the second link, a washer and a locknut. Verify the nylon inserts engage. Lift the base on a flat pad if the elbow screw head drags.
 5. Keep the second link’s tip hole empty. Use it as a sight. Hold the elbow and drag the free end over the drawing. Fold it back above the center, then unfold and sweep the 440 mm circle. If it sticks, check bolt length, spacer height and nut tension before sanding anything.
-6. Record the reach and folded offset in [bench notes](../bench-notes.md). This test checks reach and folding only. The powered model still needs independent clearance, torque, belt and magnetic tests.
+6. Record the reach and folded offset in [bench notes](../bench-notes.md). Once the empty arms fold freely, [try the empty holder](../retrofit/) and repeat the fold. Motor torque, moving clearances and magnetic coupling need separate tests.
 
 To edit the geometry, open the [STEP solids](cad/) or run `python build.py` with CadQuery 2.7.0 in a copy of this folder. The script regenerates all three files in both formats. Then run `python plate.py` to rebuild the grouped STL. Check the placement if you change any dimensions.
