@@ -1,4 +1,8 @@
-# Light Table 40 • first prototype
+# Earlier design · Belt-driven 40-inch table
+
+[Home](../README.md) · [Current build](../retrofit/) · [Why we are trying direct drive](../00-start-here/decisions.md)
+
+**Reference for the belt version.** This parts list, PDF, frame and arms go together. If you are converting the manual arms, follow the [retrofit hardware list](../retrofit/README.md#additional-hardware-for-the-powered-test) instead.
 
 Open **LightTable40-Guide.pdf** first. The last page is a US Letter landscape template for comparing the base and pivot spacing at actual size. Print from the **Print** folder at 100% in millimeters. Use the supplied orientation.
 
@@ -15,7 +19,7 @@ Open **LightTable40-Guide.pdf** first. The last page is a US Letter landscape te
 - **CAD** has one editable STEP solid per part. **Layout_DO_NOT_PRINT.step** gives the envelope at full reach with the two arms, base plates, cup, magnet, ball, floor, light wall, ledge, rim and cover. Hide the cover and floor for an unobstructed view. Pulleys, bearings, motors, belts, fasteners, sensor mounts, service base and legs are omitted. Cover thickness is a visual placeholder. Have a glazier specify actual glass and support for the finished table.
 - **Cut** contains the two plates and one retainer outline as nominal 1:1 DXFs for 5 mm stock. Cut two retainers. Cutter compensation, countersinks and bearing fit require a scrap test. The 21.30 mm printed clearance can be too loose for precision cut sheet. Measure kerf and actual bearings before setting the finished hole size. Use a stable frame for permanent assembly.
 - **Materials.csv** has the staged parts checklist. Electronics follow the legacy reference architecture. Its exact PCB and firmware toolchain have not been built here. Confirm availability and schematic before purchase. Choose rated leg supports to suit final height and weight.
-- **Source-STLs.csv** contains all 22 source mesh measurements, links, grouping and Git object IDs. Dimensions are as exported and can differ from the minimum slicer footprint. Shell counts are measured before repairs. The original STLs are included one folder up and in its Original Parts subfolder.
+- **Source-STLs.csv** contains all 22 source mesh measurements, links, grouping and Git object IDs. Dimensions are as exported and can differ from the minimum slicer footprint. Shell counts are measured before repairs. For the source models, see the [original parts index](../Original%20Parts/README.md).
 - **LightTable.py** generates the new models. **GetSourceParts.py** is an optional download helper.
 
 ## Original parts needed
@@ -59,7 +63,7 @@ The source STL bytes matched their Git object IDs at Sandbot-Models revision 28a
 
 Every new STL has one closed, consistently oriented shell with positive volume and no zero-area triangles. STEP solids were reopened. The layout was screened for solid interference at full extension. The two arm solids showed no common volume at 0°, 45°, 90°, 135°, 165°, 178° and 180° relative angles. This excludes hardware, deflection, axial play and cables. The nominal cup center reaches 440 mm. At that radius the ±9 mm corners of the cup sweep to about 449.1 mm against a 452 mm ledge radius. Center the robot carefully. If contact appears, increase ledge clearance or shorten the mechanical reach. Do not depend only on pattern limits during homing.
 
-No part has been physically printed or load-tested for this project. Check the complete mechanism by hand before powering it. Secure magnets and remove accessible small parts. Keep children away from the test area and use a retained cover and tool-fastened access panel.
+This earlier belt assembly has no recorded physical tests. Check the complete mechanism by hand before powering it. Secure magnets and remove accessible small parts. Keep children away from the test area and use a retained cover and tool-fastened access panel.
 
 ## References
 
