@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.gcode
+*.3mf.tmp
+table40/SourceParts/

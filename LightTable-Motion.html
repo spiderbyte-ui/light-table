@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light Table · Motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#1b332f;font:15px system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:22px 32px}header,.row,.legend,.switch,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #bac4ba;padding-bottom:18px;margin-bottom:16px}.logo{width:38px;height:38px;vertical-align:middle;margin-right:10px}.name{font-size:23px;font-weight:650;letter-spacing:-1.1px}
+.meta,small,dt{font:600 11px ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:1.1px;color:#59716b}
+article{display:grid;grid-template-columns:minmax(0,1fr) 336px;align-items:center;gap:40px}section{min-width:0}.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}canvas{display:block;min-width:0;width:min(100%,74vh);aspect-ratio:1;height:auto;cursor:grab;touch-action:none;outline-offset:-5px}canvas:active{cursor:grabbing}
+h1{font-size:32px;font-weight:590;line-height:1.08;letter-spacing:-1.2px;margin:10px 0 13px}p{font-size:14px;line-height:1.5;color:#49625c;margin:8px 0 18px}button,select{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #b6c6bf;background:transparent;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:600}button:hover{background:#e3e9e5}button[aria-pressed=true],button.main{background:#164d41;color:white;border-color:#164d41}select{margin:5px 0 16px;width:100%;padding:10px 8px;background:#fffef9;border:1px solid #b6c6bf;border-radius:7px;font-size:14px}.switch{gap:0;background:#e3e8df;border-radius:9px;padding:3px}.switch button{flex:1;border:none}.row output{font:600 14px ui-monospace,monospace}.row{font-weight:560;font-size:14px}input[type=range]{width:100%;margin:10px 0 19px;accent-color:#156455;cursor:pointer}.buttons{gap:7px;justify-content:normal}.buttons button{flex:1}dl{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px;margin:17px 0 22px;padding:14px 0;border:solid #c5cfc5;border-width:1px 0}dd{font-size:23px;font-weight:550;letter-spacing:-.7px;margin:3px 0 0}dd span{font-size:13px;color:#526e65}footer{border-top:1px solid #bac4ba;padding:14px 0;font-size:12px;color:#526861;line-height:1.6;margin-top:15px}.legend{justify-content:center;gap:24px;color:#4a605b;font-size:13px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.tail{font-size:12px;margin:12px 0 0}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ce934c;outline-offset:2px}
+@media(max-width:820px){article{grid-template-columns:1fr;gap:17px}main{max-width:580px;padding:14px}header{padding-bottom:10px;margin-bottom:6px}.name{font-size:20px}h1{font-size:25px;display:inline-block;margin:3px 0}.intro small{display:none}p{margin:3px 0 12px}.meta{letter-spacing:0;font-size:10px}canvas{width:min(100%,52vh)}.legend{gap:12px;font-size:12px}dd{font-size:21px}dl{margin:12px 0;padding:10px 0;gap:10px}.logo{width:31px;margin-right:5px}}
+</style>
+<main>
+<header><div class="name"><svg class="logo" viewBox="0 0 40 40" fill="none" stroke="#146356" stroke-width="2"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="8"/><path d="M20 20L15 10L26 13" stroke-width="3"/><circle cx="26" cy="13" r="3" fill="#cd6c37" stroke="none"/></svg>Light Table</div><div class="meta">40 in &nbsp; / &nbsp; Motion study &nbsp; 01</div></header>
+<article>
+<section>
+<div class="stage"><canvas id="table" width="940" height="940" tabindex="0" aria-label="Drag the steel ball to move the links. Drag the elbow to rotate the assembly. Use the arrow keys to move the ball."></canvas></div>
+<div class="legend"><span><i style="background:#177267"></i>Shoulder</span><span><i style="background:#c86937"></i>Forearm</span><span><i style="border:1px dashed #675944"></i>Reach limit</span></div>
+</section>
+<aside>
+<div class="intro"><small>Two-link mechanism</small><h1>Move the ball</h1>
+<p>Drag the ball across the table or turn the elbow. Switch to sand to see the path you draw.</p></div>
+<label for="model" class="meta">Arm length</label>
+<select id="model"><option value="220">40-inch build · 220 mm each</option><option value="184.5">Builder’s arms · 184.5 mm each</option></select>
+<div class="switch"><button id="mech" aria-pressed="true">Mechanism</button><button id="sand" aria-pressed="false">Sand</button></div>
+<dl><div><dt>Reach</dt><dd><span id="radius" style="font:inherit;color:inherit">0</span> <span>mm</span></dd></div><div><dt>Gap to wall</dt><dd><span id="gap" style="font:inherit;color:inherit">0</span> <span>mm</span></dd></div><div><dt>Max. travel Ø</dt><dd id="diam"></dd></div><div><dt>Arm belt</dt><dd id="belt"></dd></div></dl>
+<div class="row"><label for="theta">Shoulder rotation</label><output id="ta"></output></div>
+<input id="theta" type="range" min="-180" max="180" step=".1">
+<div class="row"><label for="bend">Elbow bend</label><output id="ba"></output></div>
+<input id="bend" type="range" min="-180" max="180" step=".1">
+<div class="buttons"><button id="fold">Fold</button><button id="extend">Extend</button><button id="reset">Reset</button></div>
+<div class="buttons" style="margin-top:8px"><button class="main" id="run">Play sweep</button><button id="clear">Clear path</button></div>
+<p class="tail">Reach is measured from the center to the ball. Gap measures from the ball’s edge to the bare wall.</p>
+</aside></article>
+<footer>Both arm sets are shown in the same 1,016 mm tabletop with a 920 mm inner wall and a 15.875 mm ball. The diagram enlarges the handles for touch. The motion is geometric. Check actual clearances, sensor placement, belt tension and sag on the bench.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), board=el('table'), c=board.getContext('2d');
+const PI=Math.PI,rad=PI/180,wrap=a=>((a+540)%360+360)%360-180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let L=220, a=-54,b=85,sand=false,drag=null,playing=false,trail=[],prev=0,offset=0,branch=1;
+const distance=p=>Math.hypot(p.x,p.y);
+function positions(A=a,B=b){
+ const elbow={x:L*Math.cos(A*rad),y:L*Math.sin(A*rad)};
+ return {elbow,ball:{x:elbow.x+L*Math.cos((A+B)*rad),y:elbow.y+L*Math.sin((A+B)*rad)}};
+}
+function solve(x,y){
+ const r=clamp(Math.hypot(x,y),0,2*L);
+ b=branch*2*Math.acos(r/(2*L))/rad;
+ if(r>1e-7)a=wrap(Math.atan2(y,x)/rad-b/2);
+}
+function disk(x,y,r,fill,stroke,width=1){
+ c.beginPath();c.arc(x,y,r,0,2*PI);
+ if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function line(x1,y1,x2,y2,w,col){
+ c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineWidth=w;c.strokeStyle=col;c.lineCap='round';c.stroke()
+}
+function grad(x,y,r,from,to){const g=c.createRadialGradient(x-r*.3,y-r*.35,1,x,y,r);g.addColorStop(0,from);g.addColorStop(1,to);return g}
+const under=document.createElement('canvas');
+function backdrop(){
+ under.width=under.height=board.width;
+ const ctx=under.getContext('2d'),q=under.width/1120;
+ ctx.setTransform(q,0,0,q,under.width/2,under.width/2);
+ function circle(r,color,stroke,w=1){ctx.beginPath();ctx.arc(0,0,r,0,2*PI);if(color){ctx.fillStyle=color;ctx.fill()}if(stroke){ctx.lineWidth=w;ctx.strokeStyle=stroke;ctx.stroke()}}
+ ctx.shadowColor='#573f2f40';ctx.shadowOffsetY=9*q;ctx.shadowBlur=23*q;circle(508,'#5e3924');ctx.shadowColor='transparent';
+ const ring=ctx.createLinearGradient(-410,-410,400,480);['#966442','#cc9161','#825035','#ba8054','#70432c'].forEach((v,i)=>ring.addColorStop(i/4,v));circle(505,ring,'#deb18a',2);
+ let seed=9147;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=0;i<115;i++){const t=6.28*rnd();ctx.beginPath();ctx.arc(0,0,467+37*rnd(),t,t+rnd()*3.1);ctx.strokeStyle=rnd()>.4?'#4f331e30':'#f5c89152';ctx.lineWidth=.9*rnd()+.35;ctx.stroke()}
+ circle(472,'#3a3128','#522e1b',3);circle(464,'#fff0bb','#f7d87f',3);
+ const g=ctx.createRadialGradient(-45,-50,45,0,0,462);g.addColorStop(0,'#f5e9d2');g.addColorStop(.90,'#ead6b1');g.addColorStop(.975,'#dcc093');g.addColorStop(1,'#b69365');circle(460,g);
+ for(let i=0;i<49000;i++){let t=2*PI*rnd(),r=459*Math.sqrt(rnd());ctx.fillStyle=rnd()>.5?'#9e744436':'#fffef66a';ctx.fillRect(r*Math.cos(t),r*Math.sin(t),rnd()*2+.4,rnd()*2+.4)}
+ if(!sand){
+  for(let r=100;r<=400;r+=100)circle(r,null,'#75644842',1.2);
+  for(let i=0;i<36;i++){ctx.beginPath();ctx.moveTo(0,i%9===0?0:436);ctx.lineTo(0,456);ctx.strokeStyle='#58432669';ctx.lineWidth=i%9===0?1.75:1.35;ctx.stroke();ctx.rotate(PI/18)}
+ }
+ ctx.setLineDash([8,9]);circle(2*L,null,'#6951339e',2);ctx.setLineDash([]);
+}
+function render(){
+ const {elbow:e,ball:p}=positions(),q=board.width/1120;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,board.width,board.width);c.drawImage(under,0,0);
+ c.setTransform(q,0,0,q,board.width/2,board.height/2);
+ if(trail.length>1){
+  c.beginPath();for(const pt of trail){if(pt.break)c.moveTo(pt.x,pt.y);else c.lineTo(pt.x,pt.y)}
+  c.lineCap=c.lineJoin='round';
+  if(sand){c.lineWidth=17;c.strokeStyle='#fff3d1';c.stroke();c.lineWidth=13;c.strokeStyle='#a48254';c.stroke();c.lineWidth=7;c.strokeStyle='#c6a575';c.stroke()}
+  else{c.strokeStyle='#946338a6';c.lineWidth=4;c.stroke()}
+ }
+ if(!sand){
+  c.save();c.rotate(-.15);c.shadowColor='#402e284f';c.shadowBlur=10*q;c.shadowOffsetY=6*q;
+  c.fillStyle='#354343';c.beginPath();c.roundRect(-78,-38,156,76,8);c.fill();c.shadowColor='transparent';
+  for(let s of [-1,1]){for(let t of [-1,1])disk(68*s,29*t,4,'#ecdbc0');disk(37*s,0,17,'#232c30','#708985',3);disk(37*s,0,5,'#b4bdb5')}
+  c.restore();
+  c.save();c.rotate(a*rad);
+  for(let k of [-1,1])line(0,19*k,L,19*k,5,'#242d29');
+  for(let x of [0,L]){disk(x,0,22,'#252d2d');disk(x,0,17,'#899897')}
+  c.restore();
+  function arm(start,end,color,dark,width){
+   c.save();c.shadowColor='#261f1e52';c.shadowOffsetY=6*q;c.shadowBlur=9*q;
+   line(start.x,start.y,end.x,end.y,width+4,dark);c.shadowColor='transparent';line(start.x,start.y,end.x,end.y,width,color);
+   line(start.x,start.y-3,end.x,end.y-3,2,'#ffffff55');c.restore()
+  }
+  arm({x:0,y:0},e,'#1c7a6c','#0a544b',25);arm(e,p,'#ce6b36','#9c4d25',18);
+  for(let h of [{x:0,y:0},e]){disk(h.x,h.y,19,'#303a37','#e4d5ba',2.6);disk(h.x,h.y,13,grad(h.x,h.y,13,'#ffffff','#7e8685'));disk(h.x,h.y,5,'#4b5351')}
+ }
+ c.save();c.shadowColor='#38261688';c.shadowOffsetY=8*q;c.shadowBlur=13*q;
+ disk(p.x,p.y,17,grad(p.x,p.y,17,'#fff','#404c4e'),'#273431',1.3);c.restore();disk(p.x-5,p.y-6,4.1,'#fff');
+ if(!sand){disk(p.x,p.y,28,null,'#174b41',3);disk(p.x,p.y,33,null,'#ffffffbc',2)}
+ const r=distance(p);
+ el('radius').textContent=r.toFixed(1);el('gap').textContent=(460-r-15.875/2).toFixed(1);
+ el('diam').innerHTML=(4*L/25.4).toFixed(2)+' <span>in</span>';el('belt').innerHTML=(L===220?560:488)+' <span>mm</span>';
+ el('theta').value=a;el('bend').value=b;
+ el('ta').textContent=a.toFixed(1)+'°';el('ba').textContent=b.toFixed(1)+'°'
+}
+function change(record=true){
+ if(Math.abs(b)>.001)branch=Math.sign(b);
+ let p=positions().ball;
+ if(record){let last=trail.at(-1);if(!last||Math.hypot(last.x-p.x,last.y-p.y)>.25){trail.push({...p,break:!last||Math.hypot(last.x-p.x,last.y-p.y)>100});if(trail.length>9000)trail.shift()}}
+ render()
+}
+function size(){
+ let n=Math.max(700,Math.ceil(board.getBoundingClientRect().width*Math.min(3,window.devicePixelRatio||1)));
+ if(board.width!==n||under.width!==n){board.height=board.width=n;backdrop();render()}
+}
+function stop(){playing=false;el('run').textContent='Play sweep';cancelAnimationFrame(prev)}
+function coord(ev){const r=board.getBoundingClientRect();return{x:1120*((ev.clientX-r.left)/r.width-.5),y:1120*((ev.clientY-r.top)/r.height-.5)}}
+function move(ev){if(!drag)return;let p=coord(ev);
+ if(drag==='elbow')a=wrap(Math.atan2(p.y,p.x)/rad+offset);else solve(p.x,p.y);change()}
+board.onpointerdown=ev=>{if(!ev.isPrimary)return;stop();board.setPointerCapture(ev.pointerId);let p=coord(ev),{elbow:e}=positions();
+ drag=!sand&&Math.hypot(p.x-e.x,p.y-e.y)<45?'elbow':'tip';offset=a-Math.atan2(p.y,p.x)/rad;move(ev)};
+board.onpointermove=ev=>{if(ev.isPrimary)move(ev)};
+board.onpointercancel=board.onlostpointercapture=board.onpointerup=()=>drag=null;
+board.onkeydown=ev=>{let d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];if(!d)return;stop();ev.preventDefault();const p=positions().ball,k=ev.shiftKey?20:5;solve(p.x+k*d[0],p.y+k*d[1]);change()};
+el('theta').oninput=ev=>{stop();a=+ev.target.value;change()};el('bend').oninput=ev=>{stop();b=+ev.target.value;change()};
+function mode(next){sand=next;el('sand').setAttribute('aria-pressed',sand);el('mech').setAttribute('aria-pressed',!sand);backdrop();render()}
+el('mech').onclick=()=>mode(false);el('sand').onclick=()=>mode(true);
+function restart(){stop();trail=[];change()}
+el('reset').onclick=()=>{a=-54;b=85;restart()};el('model').onchange=ev=>{L=+ev.target.value;backdrop();restart()};
+el('fold').onclick=()=>{b=branch*180;restart()};el('extend').onclick=()=>{b=0;restart()};el('clear').onclick=()=>{trail=[];change()};
+el('run').onclick=()=>{
+ if(playing)return stop();
+ playing=true;el('run').textContent='Pause sweep';let t0=performance.now(),startA=a,startB=b,side=branch;
+ function tick(now){if(!playing)return;
+ const dt=(now-t0)/1000;a=wrap(startA+dt*30);b=side*(90+(Math.abs(startB)-90)*Math.cos(dt*.45)+Math.sqrt(Math.max(0,8100-(Math.abs(startB)-90)**2))*Math.sin(dt*.45));
+ change();prev=requestAnimationFrame(tick)}
+ prev=requestAnimationFrame(tick)
+};
+window.addEventListener('resize',size);size();change();
+</script>
+</html>
