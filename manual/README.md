@@ -2,6 +2,12 @@
 
 Check the motion and the space under a 40-inch table before committing to the drive. Make one base, **two copies of the same link** and one spacer. The four plastic parts are a separate bench model. Their bolt holes do not accept the powered robot’s journals.
 
+![A full-size manual test arm. The teal link pivots on the base. The orange link rides on the spacer above the elbow.](linkage.png)
+
+**Single print** • [LightTable-Manual-Plate.stl](LightTable-Manual-Plate.stl) contains all four pieces laid flat for one print. The footprint is 194.6 × 194.6 mm before a skirt or brim. A 220 × 220 mm bed is a reasonable starting point. Confirm the slicer shows four loose parts with space between them. Print once, then assemble the joints. Use one color if you like. The colors in the rendering distinguish the links.
+
+**Separate prints** • Use the files below if the full plate will not fit or if you are printing the links in different colors. If you have already printed the full plate, skip these copies.
+
 | Print file | Copies | As placed, mm |
 | --- | --- | --- |
 | [Pivot base](print/A_PivotBase.stl) | 1 | 76 × 56 × 6 |
@@ -28,4 +34,4 @@ Use millimeters and 100% scale. PLA, 0.20 mm layers, four walls and 30% infill a
 5. Keep the second link’s tip hole empty. Use it as a sight. Hold the elbow and drag the free end over the drawing. Fold it back above the center, then unfold and sweep the 440 mm circle. If it sticks, check bolt length, spacer height and nut tension before sanding anything.
 6. Record the reach and folded offset in [bench notes](../bench-notes.md). This test checks reach and folding only. The powered model still needs independent clearance, torque, belt and magnetic tests.
 
-To edit the geometry, open the [STEP solids](cad/) or run `python build.py` with CadQuery 2.7.0 in a copy of this folder. The script regenerates all three files in both formats.
+To edit the geometry, open the [STEP solids](cad/) or run `python build.py` with CadQuery 2.7.0 in a copy of this folder. The script regenerates all three files in both formats. Then run `python plate.py` to rebuild the grouped STL. Check the placement if you change any dimensions.
