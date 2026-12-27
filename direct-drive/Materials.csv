@@ -1,0 +1,21 @@
+Stage,Qty,Part,Specification,Check before proceeding
+Fit,1,Filament,"PLA for the gauge. For moving parts try a stiff, dimensionally stable heat-resistant filament suitable for measured motor temperature.","Calipers and a flat bed. 220 mm square recommended for the longest print."
+Fit,2,Stepper motor,"STEPPERONLINE 17HS13-0404S1, 1.8 degrees, 0.4 A per phase, 34 mm max body, 20 ±1 mm long 5 mm D-shaft","Verify 31 mm square M3 holes, 22 mm boss, body depth, shaft flat and cable."
+Fit,1 pair,Motor shaft hubs,"Pololu #1998, 5 mm shaft, 19 mm OD, 5 mm thick, M3 holes on 12.70 mm pitch circle","Includes two set screws. Confirm metric version."
+Fit,4,M3 × 10 mm screws,Low socket or button head for center motor mount,Nominal 4 mm thread reach through 6 mm plate.
+Fit,12,M3 × 12 mm screws,"4 elbow motor mount, 4 per hub. Head OD ≤6 mm and height ≤3.5 mm.","4 mm thread reach through 8 mm arms. Check actual penetration and bottoming."
+Mechanical,1,Flat smooth running surface,"For a full sweep use about 1 m square. Example 12 mm laminated ply supported flat.","The elbow slides at 220 mm radius. Keep this track clear and clean."
+Mechanical,4,Standoffs,"36 mm long, 10 mm OD with M4 clearance through bore, or matching rigid spacers","Equal height. Provide clearance for center motor rear and cable."
+Mechanical,4 sets,M4 through bolts,"For 12 mm board try M4 × 65 mm with flat washers and locknuts. Low top hardware ≤4 mm including washer.","Adjust for board thickness. Recess or support board for hardware below."
+Mechanical,1 set,Glide contact,"~23 mm diameter low-friction PTFE furniture pad plus temperature-rated thin bonding tape and shim stock","Combined 2 mm nominal with 15 mm printed foot. Measure actual free height. Keep motor rear fasteners clear."
+Mechanical,2,Cable ties,2.5 mm wide nylon ties,Thread through arm slots and trim below.
+Electrical,1,Controller,ESP32-DevKitC V4 with original ESP32-WROOM-32 series and USB data cable,Verify 3.3 V pin labels and cable.
+Electrical,2,Driver,"Watterott TMC2209 SilentStepStick with adjustable Vref and variable VIO, suitable carriers and cooling","Verify exact variant and orientation. 1/16 standalone."
+Electrical,1,DC adapter,"Regulated, listed 12 V DC 2 A external supply for motor trials only","Verify load and polarity. Use a fused low-voltage feed matched to the wiring."
+Electrical,2,Local bulk capacitors,100 µF low ESR 25 V or higher near each VM and GND,Respect polarity.
+Electrical,1 set,Enable hardware,"Normally open momentary pushbutton, 2.2 kΩ pullup, 3.3 V logic","Put button out of reach of moving arms. Verify release disables both drivers."
+Electrical,1 set,Wiring,"Secured driver sockets, stranded flexible 4-conductor motor extensions, connectors, strain relief, insulated terminals, fuse holder, DC switch and multimeter","Check phase pairs, supply sequencing and common ground. Preserve cable slack."
+Sand test,2 sets,Cover fasteners,"M3 × 16 mm 90-degree flat head screws, low-profile M3 nylon-insert nuts (~5.5 mm across flats, ≤4.5 mm high)","Check head sits flush and nylon engages. Use low magnetic hardware if available."
+Sand test,1,Drive magnet,"12.7 × 12.7 × 3.175 mm block magnetized through thickness, test strength with your floor sample","Only after the empty cover is secure. Lock away loose magnets."
+Sand test,1,Steel ball,15.875 mm (5/8 in) magnetic steel sphere,Retain under a secured cover. Keep inaccessible to children.
+Sand test,1 set,Floor coupon,"Offcut of planned nonmagnetic floor, thin liner and dry fine sand. Start with 4.76 mm acrylic if following the original table.","Test sag and coupling on a small raised sample before buying the full deck."
