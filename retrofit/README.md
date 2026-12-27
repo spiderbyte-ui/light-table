@@ -1,6 +1,10 @@
-# Light Table | Keep the manual arms
+# Retrofit · Keep the manual arms
 
-**Start with [01_SnapHolder.stl](01_SnapHolder.stl).** You can leave the original hand-operated mechanism assembled. The holder locks onto the last hole of the upper arm. The other two plates are optional. This is an untested bench prototype for the 40-inch table.
+[Home](../README.md) · [Print plan](../00-start-here/) · [Why we chose this design](../00-start-here/decisions.md) · [Bench tests](../bench-notes.md)
+
+**One printer session?** [Add-ons.stl](../00-start-here/Add-ons.stl) combines plates 01 and 02. If you printed it, skip those plates and go straight to assembly. The small [test tip](../00-start-here/Test-tip.stl) is optional if the arm is elsewhere.
+
+**For a separate holder test, use [01_SnapHolder.stl](01_SnapHolder.stl).** You can leave the original hand-operated mechanism assembled. The holder locks onto the last hole of the upper arm. The other two plates are optional. This is an untested bench prototype for the 40-inch table.
 
 ![The shoe sits under the existing orange arm. The magnet and plug fit inside the sliding cover. A second view shows how to drive the links with two motors.](Retrofit.png)
 
@@ -12,7 +16,7 @@
 | Replace missing manual screws with removable plastic pins | [03_HandPins.stl](03_HandPins.stl) | 10 | 64 × 41 mm |
 | Motorize both original arms later | [02_MotorAdapters.stl](02_MotorAdapters.stl) | 6 | 160 × 160 mm |
 
-All files prefixed T, H or P are individual spares for those plates. Print either the grouped plate or its individual parts. Keep the original base, spacer and both arms. Check a printed arm measures 20 mm wide by 6 mm thick, with 4.5 mm holes 220 mm apart. The base is 76 × 56 × 6 mm. If you scaled the [original plate](https://github.com/spiderbyte-ui/light-table/tree/mechanical-prototype/manual), measure first.
+All files prefixed T, H or P are individual spares for those plates. Print either the grouped plate or its individual parts. Keep the original base, spacer and both arms. Check a printed arm measures 20 mm wide by 6 mm thick, with 4.5 mm holes 220 mm apart. The base is 76 × 56 × 6 mm. If you scaled the [original plate](../manual/), measure first.
 
 ## 01  •  Snap the holder onto the free end
 
@@ -52,7 +56,7 @@ The motor bracket offsets the first link 38 mm to make room for the second motor
 | 2 each | M3 × 16 mm 90° countersunk screws and M3 nylon locknuts for P5. Check 5.5 mm across flats, up to 4.5 mm nut height. |
 | 4 sets | 36 mm rigid spacers, 10 mm OD and 4.5 mm ID. M4 through bolts, washers and locknuts. Try M4 × 70 mm with a 12 mm board. Limit top hardware to 4 mm high. |
 | 1 set | Smooth flat board, thin bonding tape suitable for motor temperature and a low-friction PTFE glide pad under P6. Allow about a 1 m square for a full manual sweep. |
-| 1 set | ESP32 controller, two adjustable current-limited stepper drivers, compatible supply, wiring, protection and stop control. See the [electrical checklist](https://github.com/spiderbyte-ui/light-table/blob/mechanical-prototype/direct-drive/Materials.csv) for electrical rows only. |
+| 1 set | ESP32 controller, two adjustable current-limited stepper drivers, compatible supply, wiring, protection and stop control. See the [electrical checklist](../direct-drive/Materials.csv) for electrical rows only. |
 
 Measure your own parts before committing. Check actual screw reach and nylon engagement. Use a stiff material suitable for measured motor temperature, five walls and 40% infill. Check bridges across the nut recesses and keep channels flat. The older direct-drive arms and their screw lengths differ from these parts.
 
@@ -64,7 +68,7 @@ Measure your own parts before committing. Check actual screw reach and nylon eng
 4. Support the elbow motor. At the nominal 34 mm motor depth the rear is 27 mm above the board. P6 is 25 mm tall. Allow 0.5 mm bonding tape above and a 1.5 mm low-friction pad below. Adjust to the actual gap. The foot should carry the motor without levering up the center shaft. Keep rear hardware and wiring clear.
 5. Fit the two M3 locknuts underneath P4, nylon toward the board. Attach P4 to the elbow hub with four M3 × 8 screws. Check that the heads and shaft sit below the arm bed. Seat the second arm in the top channel. Push the P5 pin down through the arm hole, then fasten its two side screws into the nuts. Check the heads sit flush. Use the empty snap holder at the far end.
 6. With power disconnected, check free motion, cable slack and the foot. The moving motor cable limits travel. Do not let it wind up. The original arms are thin and may flex. Stop if a clamp shifts, a motor tips or the holder rubs. Leave the magnet, glass and sand out during initial motor tests.
-7. Use the existing [wiring and jog guide](https://github.com/spiderbyte-ui/light-table/blob/mechanical-prototype/direct-drive/WIRING.md) and [bench sketch](https://github.com/spiderbyte-ui/light-table/blob/mechanical-prototype/direct-drive/bench/bench.ino). Looking down, start with the motor centers on a horizontal line pointing right, the first bar offset 38 mm above that line and the second bar pointing down. Check each motor separately using the short jog before a circle.
+7. Use the existing [wiring and jog guide](../direct-drive/WIRING.md) and [bench sketch](../direct-drive/bench/bench.ino). Looking down, start with the motor centers on a horizontal line pointing right, the first bar offset 38 mm above that line and the second bar pointing down. Check each motor separately using the short jog before a circle.
 
 ## What has been checked
 
